@@ -39,7 +39,7 @@ export function instructionLengthIsValid(constraints: Constraint[], instructionL
 
 export function computeMinimumNeededInstructions(constraints: Constraint[]) {
   const minimum = computeMinimumPossibleNumberOfInstructions(constraints);
-  for (let i = minimum; i < 10; i++) {
+  for (let i = minimum; i < 10000; i++) {
     if (instructionLengthIsValid(constraints, i)) {
       return i;
     }
@@ -56,6 +56,5 @@ const realInput = await (Bun.file('real.txt').text()) as string;
 
 const lines = realInput.split("\n").filter((x) => x);
 
-const answer = lines.reduce((a, line) => a + day4pt1(line), 0)
-
-console.log(answer);
+console.log("Part 1:", lines.reduce((a, line) => a + day4pt1(line), 0));
+console.log("Part 2:", day4pt1(lines.join("").trim()));
