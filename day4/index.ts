@@ -33,13 +33,11 @@ export function instructionLengthIsValid(constraints: Constraint[], instructionL
   }
 
   return true;
-
-  return mappings.length == new Set(mappings).keys().toArray().length;
 }
 
 export function computeMinimumNeededInstructions(constraints: Constraint[]) {
   const minimum = computeMinimumPossibleNumberOfInstructions(constraints);
-  for (let i = minimum; i < 10000; i++) {
+  for (let i = minimum; i < constraints.length; i++) {
     if (instructionLengthIsValid(constraints, i)) {
       return i;
     }
